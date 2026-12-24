@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --surface-low: #f3f3f1;
+  --surface-high: #e8e8e5;
+  --ink: #142020;
+  --muted: #566060;
+  --line: #dededa;
+  --brand: #051515;
+  --brand-hover: #0c2222;
+  --brand-soft: #f3ead0;
+  --gold: #d4af37;
+  --gold-deep: #94761a;
+  --onyx: #051515;
+  --accent: #94761a;
+  --accent-soft: #f6efdc;
+  --danger: #b3261e;
+  --danger-soft: #fbe3e0;
+  --ok: #1f6b4a;
+  --ok-soft: #eaf3ee;
+  --ok-line: #cfe3d7;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-low: var(--surface-low);
+  --color-surface-high: var(--surface-high);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-line: var(--ok-line);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-onyx: var(--onyx);
+  --font-sans: var(--font-montserrat);
+  --font-display: var(--font-playfair);
+  --font-mono: var(--font-montserrat);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+input, select, textarea { font-size: 16px; }
+
+@utility card { @apply rounded-2xl bg-surface border border-line; }
+@utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-2 text-sm font-semibold transition-[transform,background-color,opacity] duration-[120ms] ease-out active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer; }
+@utility btn-primary { @apply btn bg-brand text-white hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2; }
+@utility btn-ghost { @apply btn bg-surface text-ink border border-line hover:bg-surface-low; }
+@utility btn-danger { @apply btn bg-surface text-danger border border-danger-soft hover:bg-danger-soft/50; }
+@utility btn-wa { @apply btn bg-[#1f9d55] text-white hover:bg-[#1a8749]; }
+@utility field { @apply w-full min-h-12 rounded-xl border border-line bg-surface px-4 py-2.5 outline-none transition-colors duration-[120ms] focus:border-gold-deep focus:ring-2 focus:ring-gold/30 placeholder:text-muted/60; }
+@utility label { @apply block text-xs font-semibold tracking-[0.25px] mb-1.5 text-ink; }
+@utility scroll-x { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .aparecer { animation: aparecer .22s cubic-bezier(.2,0,0,1) both; }
+}
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.inst {
+  --bg: #f5f6f7;
+  --surface: #ffffff;
+  --surface-low: #f7f8f9;
+  --surface-high: #eceef1;
+  --ink: #111827;
+  --muted: #5f6672;
+  --line: #e2e5e9;
+  --brand: #0b1414;
+  --brand-hover: #1c2626;
+  --brand-soft: #f1f2f4;
+  --gold: #0b1414;
+  --gold-deep: #374151;
+  --accent: #374151;
+  --accent-soft: #f1f2f4;
+  --danger: #b42318;
+  --danger-soft: #fdf0ef;
+  background: var(--bg);
+  color: var(--ink);
+}
+.inst .font-display { font-family: var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em; }
+.inst .card { border-radius: 10px; }
+.inst .btn { border-radius: 8px; min-height: 2.75rem; }
+.inst .field { border-radius: 8px; min-height: 2.75rem; }
+.inst .field:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgb(17 24 39 / 0.08); }
+.inst .btn-wa { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.inst .btn-wa:hover { background: var(--surface-low); }
+@media (prefers-reduced-motion: no-preference) {
+  .cajon { animation: cajon .22s cubic-bezier(.2,0,0,1) both; }
+  .toast-in { animation: aparecer .2s cubic-bezier(.2,0,0,1) both; }
+}
+@keyframes cajon { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
